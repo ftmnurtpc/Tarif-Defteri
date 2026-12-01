@@ -1,0 +1,50 @@
+Rol: Deneyimli bir ön yüz geliştiricisisin ve çocuksu, el çizimi bir estetiği iyi bilen bir tasarımcısın.
+
+AMAÇ
+"Tarif Defterim" adında, Türkçe arayüzlü, statik bir web sitesi yap. Site gerçek bir defter gibi görünsün ve defter sayfaları gibi açılıp çevrilsin. Tarifler ve malzemeler eğlenceli, renkli, el çizimi tarzı illüstrasyonlarla anlatılsın.
+
+TEKNİK KISITLAR
+- Yalnızca HTML, CSS ve düz (vanilla) JavaScript. Framework, derleme aracı ve npm paketi yok.
+- Dosya yapısı: index.html, css/style.css, js/app.js, js/recipes.js (tarif verisi), js/icons.js (SVG çizimleri).
+- Tüm çizimler satır içi (inline) SVG olsun. Dış görsel, ikon kütüphanesi veya CDN kullanma. Tek istisna Google Fonts: el yazısı bir font (Patrick Hand ya da Caveat) + okunaklı bir gövde fontu; her ikisi için de yedek font ver.
+- Sunucu gerektirmesin: index.html'e çift tıklayınca çalışsın.
+
+VERİ YAPISI (js/recipes.js)
+Her tarif şu alanlara sahip olsun:
+{ id, ad, aciklama, emoji-benzeri SVG anahtarı, sure_dk, taban_porsiyon, zorluk,
+  malzemeler: [{ ad, miktar, birim, ikon }], adimlar: [ "..." ] }
+- 10 tane gerçek Türk ve dünya mutfağı tarifi yaz (ör. mercimek çorbası, menemen, karnıyarık, pankek, makarna, kek, patates kızartması, ayran aşı, sütlaç, tavuklu pilav).
+- Malzeme adlarını tutarlı yaz ("domates" her tarifte aynı yazılsın). Çünkü arama bu adlara göre çalışacak.
+- Her malzeme için bir SVG ikonu olsun (domates, yumurta, soğan, süt, un, şeker, tavuk, patates, biber, tuz, yağ, pirinç, mercimek vb. en az 25 ikon). Çizimler basit, yuvarlak hatlı, canlı renkli ve hafif "çocuk çizimi" havasında olsun.
+- Her tarif için kapak yemek çizimi yap (tabak, kase ya da tava içinde yemek).
+
+ÖZELLİKLER
+1. Defter görünümü: Ekranda açık bir defter durur (sol ve sağ sayfa). Sayfa kenarına tıklayınca ya da ileri/geri düğmeleriyle sayfa 3B bir çevirme animasyonuyla (CSS transform + perspective) çevrilir. İlk sayfa kapak + içindekiler, sonraki sayfalar tarifler. Sol sayfada yemek çizimi ve malzemeler, sağ sayfada adımlar olsun. Dar ekranlarda (mobil) tek sayfa göster, yatay kaydırarak ya da düğmeyle çevir.
+2. Malzemeye göre arama: Üstte malzeme "çipleri" olsun. Kullanıcı elindeki malzemeleri (yazarak öneri alarak ya da ikona tıklayarak) seçsin. Tarifler, seçilen malzemelerle eşleşme oranına göre sıralansın. Her tarif kartında "Elinde olan: 4/6" ve eksik malzemelerin adı görünsün. Hiç malzeme seçilmemişse bütün tarifler görünsün. Büyük/küçük harf ve Türkçe karakter farkı (İ/ı, ş/s vb.) aramayı bozmasın.
+3. Porsiyon ayarı: Her tarifte − ve + düğmeleriyle porsiyon değişsin (1–12). Tüm malzeme miktarları orantılı güncellensin. Miktarları okunaklı göster: 0,5 yerine "½", 0,25 için "¼" gibi; "2,3333" gibi çirkin sayılar çıkmasın. "1 adet yumurta" gibi sayılabilir malzemelerde yarım çıkarsa mantıklı yuvarla. Porsiyon sayısını tarif başına hatırla.
+4. Favori işaretleme: Her tarifte kalp düğmesi olsun. Favoriler tarayıcıda localStorage'da saklansın (her okuma ve yazma try/catch içinde olsun, depolama boş ya da kapalıysa site yine çalışsın). Üstte "Sadece favoriler" filtresi ve favori sayısı görünsün. Sayfa yenilenince favoriler ve son açılan sayfa korunsun.
+
+TASARIM
+- Krem rengi kâğıt dokusu (CSS ile, görsel dosyası olmadan), defter spiral halkaları ya da cilt çizgisi, hafif gölge ve eğri satır çizgileri.
+- Canlı ama uyumlu bir palet (domates kırmızısı, bal sarısı, nane yeşili, gökyüzü mavisi). Renkleri CSS değişkeni olarak tanımla.
+- Başlıklar el yazısı fontla, ikonlar hafif eğik ve "yapıştırılmış etiket" gibi dursun. Üzerine gelince ikonlar hafifçe sallansın.
+- Sayfa çevirme dışında küçük bir ödül animasyonu: favoriye eklenince kalp patlasın.
+
+ERİŞİLEBİLİRLİK
+- Tüm düğmeler klavyeyle kullanılabilsin (Tab, Enter, ok tuşlarıyla sayfa çevirme), odak halkası görünsün.
+- İkon ve çizimlere anlamlı aria-label/başlık ver; yalnızca renkle anlam taşıma.
+- Metin/zemin kontrastı yeterli olsun.
+- prefers-reduced-motion açıksa sayfa çevirme animasyonunu kapat, anında geçiş yap.
+- Dil: <html lang="tr">; uygun <title> ve meta description ekle.
+
+KABUL ÖLÇÜTLERİ (bitirdiğinde bunları kendin kontrol et ve raporla)
+- "domates" ve "yumurta" seçilince menemen en üstte çıkıyor.
+- Menemende porsiyon 2'den 3'e çıkınca miktarlar doğru orantılanıyor, kesirler düzgün yazılıyor.
+- Bir tarifi favorileyip sayfayı yeniden yükleyince favori duruyor.
+- Mobil genişlikte (375 px) taşma yok, tek sayfa görünüyor.
+- Konsolda hata yok; localStorage kapalıyken de site açılıyor.
+
+ÇALIŞMA ŞEKLİ
+1. Önce kısa bir plan yaz (dosyalar, veri yapısı, defter çevirme yaklaşımı). Sonra kodu yaz.
+2. Önce çalışan en küçük sürümü yap: 3 tarif, defter görünümü ve sayfa çevirme. Sonra özellikleri ve kalan tarifleri ekle.
+3. Kodu açıklayıcı yorumlarla yaz. Sonunda siteyi nasıl açacağımı ve nereden tarif/ikon ekleyeceğimi anlat.
